@@ -11,7 +11,11 @@ services:
     networks:
       - cerebro-net
     # Добавляем команду для обновления сертификатов при старте
-    entrypoint: /bin/sh -c "cp /usr/local/share/ca-certificates/your-cert.crt /usr/local/share/ca-certificates/ && update-ca-certificates && /opt/cerebro/bin/cerebro -Dconfig.file=/opt/cerebro/conf/application.conf"
+    entrypoint: >
+      /bin/sh -c "
+        update-ca-certificates &&
+        /opt/cerebro/bin/cerebro -Dconfig.file=/opt/cerebro/conf/application.conf
+      "
     deploy:
       replicas: 1
       labels:
